@@ -1,0 +1,106 @@
+[gd_scene load_steps=18 format=3 uid="uid://brev3u8dg7aux"]
+
+[ext_resource type="Script" uid="uid://dcgk4uhd3vtjt" path="res://scripts/hud.gd" id="1_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://phn5460yx0v4" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_keyYellow_disabled.png" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://d2lh0qkiylheg" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_keyYellow.png" id="2_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://bh5tu8du0cp4a" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_coins.png" id="4_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://b7jorij5vdgql" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_x.png" id="5_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://dty48krf34gjm" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_0.png" id="6_3swnk"]
+[ext_resource type="Texture2D" uid="uid://b5361qyr7uiiy" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_1.png" id="7_qkknv"]
+[ext_resource type="Texture2D" uid="uid://dcxdcy6ovo3ck" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_2.png" id="8_uxdf7"]
+[ext_resource type="Texture2D" uid="uid://crx76wjlld71u" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_3.png" id="9_5357l"]
+[ext_resource type="Texture2D" uid="uid://byq13vplt4sky" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_4.png" id="10_iypfu"]
+[ext_resource type="Texture2D" uid="uid://dybha7jjb42f" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_5.png" id="11_qpprf"]
+[ext_resource type="Texture2D" uid="uid://da87yose6lt6i" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_6.png" id="12_3xg78"]
+[ext_resource type="Texture2D" uid="uid://gy1vwawt621f" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_7.png" id="13_48y67"]
+[ext_resource type="Texture2D" uid="uid://c6eammudpbaos" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_8.png" id="14_084dp"]
+[ext_resource type="Texture2D" uid="uid://detce5y2n7uhw" path="res://assets/platformerGraphicsDeluxe_Updated/HUD/hud_9.png" id="15_y2nlu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ysmq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ahhtf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oo0fn")
+}],
+"loop": true,
+"name": &"hud_key",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kp442"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3swnk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qkknv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uxdf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5357l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_iypfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qpprf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3xg78")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_48y67")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_084dp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_y2nlu")
+}],
+"loop": true,
+"name": &"coin_count",
+"speed": 5.0
+}]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ysmq")
+
+[node name="Key_HUD" type="AnimatedSprite2D" parent="."]
+position = Vector2(1093, 41)
+sprite_frames = SubResource("SpriteFrames_5ysmq")
+animation = &"hud_key"
+
+[node name="Static" type="Node2D" parent="."]
+position = Vector2(-13, 12)
+rotation = 0.0027354145
+
+[node name="HudCoins" type="Sprite2D" parent="Static"]
+position = Vector2(46, 604)
+texture = ExtResource("4_6fi6k")
+
+[node name="HudX" type="Sprite2D" parent="Static"]
+position = Vector2(87, 607)
+texture = ExtResource("5_uo2fv")
+
+[node name="CoinCount" type="AnimatedSprite2D" parent="."]
+position = Vector2(111, 619)
+sprite_frames = SubResource("SpriteFrames_kp442")
+animation = &"coin_count"
+
+[node name="DebugLabel" type="Label" parent="."]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 88.0
+text = "Level"

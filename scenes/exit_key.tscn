@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b603hufhuk24m"]
+
+[ext_resource type="Script" uid="uid://bq7wk4l4lk2yf" path="res://scripts/exit_key.gd" id="1_8qe8i"]
+[ext_resource type="Texture2D" uid="uid://cvxn3040m3jh8" path="res://assets/platformerGraphicsDeluxe_Updated/Items/keyYellow.png" id="1_d4bug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pob4a"]
+size = Vector2(86, 50)
+
+[node name="ExitKey" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_8qe8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3, -3)
+shape = SubResource("RectangleShape2D_pob4a")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_d4bug")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

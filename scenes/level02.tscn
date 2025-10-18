@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=4 uid="uid://bu5ula8aj5i7y"]
+
+[ext_resource type="PackedScene" uid="uid://byxrieoopad42" path="res://scenes/level.tscn" id="1_7t5lt"]
+[ext_resource type="PackedScene" uid="uid://h6hsbqqnytte" path="res://scenes/coin.tscn" id="2_frx6u"]
+
+[node name="Level" groups=["levels"] instance=ExtResource("1_7t5lt")]
+level_number = 2
+
+[node name="TileMapLayer" parent="." index="2"]
+position = Vector2(2, 0)
+tile_map_data = PackedByteArray("AAAAAPv/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAAMAP//AQAAAAAAAAANAP//AQAAAAAAAAAOAP//AQAAAAAAAAAOAP7/AQAAAAAAAAAOAP3/AQAAAAAAAAAOAPz/AQAAAAAAAAAOAPv/AQAAAAAAAAAOAPr/AQAAAAAAAAAOAPn/AQAAAAAAAAAOAPj/AQAAAAAAAAAOAPf/AQAAAAAAAAAOAPb/AQAAAAAAAAAOAPX/AQAAAAAAAAAOAPT/AQAAAAAAAAAOAPP/AQAAAAAAAAAOAPL/AQAAAAAAAAAAAPr/AQAAAAAAAAAAAPn/AQAAAAAAAAAAAPj/AQAAAAAAAAAAAPf/AQAAAAAAAAAAAPb/AQAAAAAAAAAAAPX/AQAAAAAAAAAAAPT/AQAAAAAAAAAAAPP/AQAAAAAAAAAAAPL/AQAAAAAAAAAAAPH/AQAAAAAAAAAOAPH/AQAAAAAAAAAFAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAFAP3/AQAAAAAAAAAGAP3/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAGAPv/AAAAAAAAAAAHAPv/AAAAAAAAAAAIAPv/AAAAAAAAAAADAP7/AAAAAAAAAAAEAP3/AAAAAAAAAAAFAPz/AAAAAAAAAAANAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAA=")
+
+[node name="ExitKey" parent="." index="6"]
+position = Vector2(525, -506)
+
+[node name="coins" type="Node2D" parent="." index="8"]
+
+[node name="Coin" parent="coins" index="0" instance=ExtResource("2_frx6u")]
+position = Vector2(380, -317)
+
+[node name="Player" parent="." index="11"]
+position = Vector2(143, -248)
+
+[connection signal="body_entered" from="coins/Coin" to="Player" method="_on_coin_body_entered"]
+[connection signal="body_entered" from="coins/Coin" to="coins/Coin" method="_on_body_entered"]

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b1hjagwhgc20e"]
+
+[node name="GameOver" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_right = 1180.0
+offset_bottom = 674.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.5
+offset_top = -53.5
+offset_right = 160.5
+offset_bottom = 53.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 50
+text = "Game Over!"
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 471.0
+offset_top = 350.0
+offset_right = 643.0
+offset_bottom = 373.0
+text = "Thank you for playing!"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+offset_left = 459.0
+offset_top = 434.0
+offset_right = 624.0
+offset_bottom = 476.0
+theme_override_font_sizes/font_size = 30
+text = "Final Score:"

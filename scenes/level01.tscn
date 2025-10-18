@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://ce0npc7md83st"]
+
+[ext_resource type="PackedScene" uid="uid://byxrieoopad42" path="res://scenes/level.tscn" id="1_miv2v"]
+[ext_resource type="PackedScene" uid="uid://h6hsbqqnytte" path="res://scenes/coin.tscn" id="2_8es24"]
+[ext_resource type="PackedScene" uid="uid://da7tumynxeu0" path="res://scenes/platform.tscn" id="3_gbk3v"]
+
+[node name="Level" groups=["levels"] instance=ExtResource("1_miv2v")]
+level_number = 1
+
+[node name="Goal" parent="." index="1"]
+position = Vector2(458, -101)
+
+[node name="Label" type="Label" parent="Goal" index="6"]
+offset_left = -50.0
+offset_top = -138.0
+offset_right = -10.0
+offset_bottom = -115.0
+text = "The door is locked...
+Go find the key!"
+
+[node name="ExitKey" parent="." index="6"]
+position = Vector2(798, -118)
+
+[node name="Coin" parent="." index="8" instance=ExtResource("2_8es24")]
+position = Vector2(810, -282)
+
+[node name="Label" type="Label" parent="Coin" index="2"]
+offset_left = -115.0
+offset_top = -137.0
+offset_right = 62.0
+offset_bottom = -62.0
+text = "Coins can be picked
+up and will add a score
+multiplier"
+
+[node name="SpawnPoint" parent="." index="10"]
+position = Vector2(293, -236)
+
+[node name="Player" parent="." index="11"]
+position = Vector2(145.00002, -142)
+
+[node name="Platform" parent="." index="12" instance=ExtResource("3_gbk3v")]
+position = Vector2(595, -124)
+
+[connection signal="body_entered" from="Coin" to="." method="_on_coin_body_entered"]
+[connection signal="body_entered" from="Coin" to="Coin" method="_on_body_entered"]

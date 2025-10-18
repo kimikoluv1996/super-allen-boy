@@ -1,0 +1,97 @@
+[gd_scene load_steps=9 format=4 uid="uid://byxrieoopad42"]
+
+[ext_resource type="TileSet" uid="uid://p6xi7pr6qu13" path="res://resources/level_tile_set.tres" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://cbijr1j5fwqts" path="res://scripts/level.gd" id="1_w8frs"]
+[ext_resource type="PackedScene" uid="uid://cp7f7v2a1s0d2" path="res://scenes/player.tscn" id="2_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://b603hufhuk24m" path="res://scenes/exit_key.tscn" id="4_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://c1byixb0rpjqn" path="res://scenes/goal.tscn" id="5_2r41h"]
+[ext_resource type="FontFile" uid="uid://c3tui2cbcdowb" path="res://assets/fonts/SuperAdorable-MAvyp.ttf" id="6_2r41h"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rd3vj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2q6dc"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_w8frs")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -482.0
+offset_top = -1221.0
+offset_right = 1564.0
+offset_bottom = 109.0
+color = Color(0.24599072, 0.5243255, 0.7743895, 1)
+
+[node name="Goal" parent="." instance=ExtResource("5_2r41h")]
+position = Vector2(835, -99)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(1, 0)
+tile_map_data = PackedByteArray("AAAAAPv/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAAMAP//AQAAAAAAAAANAP//AQAAAAAAAAAOAP//AQAAAAAAAAAOAP7/AQAAAAAAAAAOAP3/AQAAAAAAAAAOAPz/AQAAAAAAAAAOAPv/AQAAAAAAAAAOAPr/AQAAAAAAAAAOAPn/AQAAAAAAAAAOAPj/AQAAAAAAAAAOAPf/AQAAAAAAAAAOAPb/AQAAAAAAAAAOAPX/AQAAAAAAAAAOAPT/AQAAAAAAAAAOAPP/AQAAAAAAAAAOAPL/AQAAAAAAAAAAAPr/AQAAAAAAAAAAAPn/AQAAAAAAAAAAAPj/AQAAAAAAAAAAAPf/AQAAAAAAAAAAAPb/AQAAAAAAAAAAAPX/AQAAAAAAAAAAAPT/AQAAAAAAAAAAAPP/AQAAAAAAAAAAAPL/AQAAAAAAAAAAAPH/AQAAAAAAAAAOAPH/AQAAAAAAAAA=")
+tile_set = ExtResource("1_2q6dc")
+
+[node name="world_boundary_bottom" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world_boundary_bottom"]
+position = Vector2(160, 0)
+shape = SubResource("WorldBoundaryShape2D_rd3vj")
+
+[node name="WorldBoundaryLeft" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundaryLeft"]
+position = Vector2(0, -257)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_2q6dc")
+
+[node name="WorldBoundaryRight" type="StaticBody2D" parent="."]
+position = Vector2(1082, 27)
+rotation = 3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundaryRight"]
+position = Vector2(0, -257)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_2q6dc")
+
+[node name="ExitKey" parent="." instance=ExtResource("4_ppgk2")]
+position = Vector2(595, -116)
+
+[node name="EndScreen" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Control" type="Control" parent="EndScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -32.0
+offset_top = 14.0
+offset_right = 8.0
+offset_bottom = 54.0
+
+[node name="ColorRect" type="ColorRect" parent="EndScreen/Control"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 1191.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="EndScreen/Control"]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 270.0
+offset_right = 791.0
+offset_bottom = 327.0
+theme_override_fonts/font = ExtResource("6_2r41h")
+theme_override_font_sizes/font_size = 50
+text = "Level Score: 0"
+
+[node name="Results_timer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(278, -265)
+
+[node name="Player" parent="." instance=ExtResource("2_w7c3h")]
+position = Vector2(279.99997, -202.99998)
+
+[connection signal="change_level" from="Goal" to="." method="_on_goal_change_level"]
+[connection signal="body_entered" from="ExitKey" to="Goal" method="_on_exit_key_body_entered"]
